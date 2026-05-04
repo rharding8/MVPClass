@@ -1,0 +1,389 @@
+%%
+%% Copyright 2025 Oxford University Press
+%%
+%% This file is part of the 'oup-authoring-template Bundle'.
+%% ---------------------------------------------
+%%
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    https://www.latex-project.org/lppl.txt
+%% and version 1.2 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%%
+%% The list of all files belonging to the 'oup-authoring-template Bundle' is
+%% given in the file `manifest.txt'.
+%%
+%% Template article for Oxford University Press's document class `oup-authoring-template'
+%% with bibliographic references
+%%
+
+%%%CONTEMPORARY%%%
+\documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-template}%
+%\documentclass[unnumsec,webpdf,contemporary,large,numbered]{oup-authoring-template}% uncomment this line to get the numbered reference output
+%\documentclass[unnumsec,webpdf,contemporary,medium]{oup-authoring-template}
+%\documentclass[unnumsec,webpdf,contemporary,mediumone]{oup-authoring-template}
+%\documentclass[unnumsec,webpdf,contemporary,small]{oup-authoring-template}
+
+%%%MODERN%%%
+%\documentclass[unnumsec,webpdf,modern,large]{oup-authoring-template}
+%\documentclass[unnumsec,webpdf,modern,large,numbered]{oup-authoring-template}%   uncomment this line to get the numbered reference output
+%\documentclass[unnumsec,webpdf,modern,medium]{oup-authoring-template}
+%\documentclass[unnumsec,webpdf,modern,mediumone]{oup-authoring-template}
+%\documentclass[unnumsec,webpdf,modern,small]{oup-authoring-template}
+
+%%%TRADITIONAL%%%
+%\documentclass[unnumsec,webpdf,traditional,large]{oup-authoring-template}
+%\documentclass[unnumsec,webpdf,traditional,large,numbered]{oup-authoring-template}%   uncomment this line to get the numbered reference output
+%\documentclass[unnumsec,webpdf,traditional,medium]{oup-authoring-template}
+%\documentclass[unnumsec,webpdf,traditional,mediumone]{oup-authoring-template}
+%\documentclass[namedate,webpdf,traditional,small]{oup-authoring-template}
+
+%\onecolumn % for one column layouts
+
+%\usepackage{showframe}
+\usepackage{enumitem}
+
+
+\graphicspath{{Fig/}}
+
+% line numbers
+%\usepackage[mathlines, switch]{lineno}
+%\usepackage[right]{lineno}
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}%
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}
+
+%\usepackage{draftwatermark}
+%\SetWatermarkText{Draft}
+%%Uncomment  \usepackage{draftwatermark} and \SetWatermarkText{Draft} to watermark your PDF as a draft
+\begin{document}
+
+\journaltitle{Journal Title Here}
+\DOI{DOI added during production}
+\copyrightyear{YEAR}
+\pubyear{YEAR}
+\vol{XX}
+\issue{x}
+\access{Published: Date added during production}
+\appnotes{Paper}
+
+\firstpage{1}
+
+%\subtitle{Subject Section}
+
+\title[Short Article Title]{Classifying Medical Risk in Veterans}
+
+\author[1]{Ryan Harding}
+
+
+\address[1]{\orgdiv{College of Engineering and Computer Science}, \orgname{University of Central Florida}, \orgaddress{\street{Scorpius St.}, \postcode{32816}, \state{Florida}, \country{United States of America}}}
+
+
+\received{Date}{0}{Year}
+\revised{Date}{0}{Year}
+\accepted{Date}{0}{Year}
+
+%\editor{Associate Editor: Name}
+
+%\abstract{
+%\textbf{Motivation:} .\\
+%\textbf{Results:} .\\
+%\textbf{Availability:} .\\
+%\textbf{Contact:} \href{name@email.com}{name@email.com}\\
+%\textbf{Supplementary information:} Supplementary data are available at \textit{Journal Name}
+%online.}
+
+\abstract{This project studies the effects of genomic, demographic, and surveyed data on predicting risk level for cancerous, endocrine, and cardiovascular conditions in military veterans. Disease-associated gene variants and corresponding effect sizes were obtained from the Million Veteran Program, and tested against wide data from the All of Us Research Program. Three Random Forest Multi-class classifiers, one for each condition category, were trained on the available data against Polygenic Risk Scores. The models demonstrated high accuracy and reliability while also exposing issues of over-fitting, showing the importance of all such features and proper feature selection on medical risk in our veterans.} 
+
+\maketitle
+
+%\begin{epigraph}
+%Epigraph text. Ximporem qui reperov idempedit modio. Bisto imagnatem quae aceptis
+%nobitae quid eum rae adignis quias-sit vellacc uptatur sunt quis rentis eaquasit alia deliquam
+%rec-to consed unt. Empor sum ratur ressimusdae. Nam fugiae.
+%\source{Epigraph source}
+%\end{epigraph}
+
+\section{Introduction}
+Research into the human genome and associations within to different medical conditions has increased exponentially in the past half-century, and continues to be an extremely lucrative field of research today. The advent of Machine Learning (ML) and Artificial Intelligence (AI) models has driven even more advancement in finding genetic components to physical and mental conditions that professionals have long sought causes for. A vast majority of this research centers on general populations, often drawing from volunteers and those already involved in medical trials, since genomic data is extremely confidential and protected. However, this means that data related to more specific populations, who may be more or less at risk of certain conditions, is more limited. One such population, more at risk for several harmful conditions, is military veterans.
+
+Only the highly protected "Million Veterans Program" (MVP) focuses its research entirely on US Military Veterans. A study using ML was conducted on the MVP database to find previously-unidentified associations between genomes and phenotypes (conditions), with a focus on the diversity of participants and ensuring all demographics were accounted for \cite{doi:10.1126/science.adj1182}. This study offered a great deal of insight into genome interactions in military veterans, but didn't offer an easily understandable set of conclusions about the risk veterans face for these conditions.
+
+To that end, I constructed a Random Forest classifier, identifying conditions from the MVP paper's conclusions and using participant-level genomic data from a separate source, to predict the risk level of "Low", "Medium", or "High" for endocrine, heart, and cancer-related medical conditions within a curated population of surveyed current and former US military personnel. Through automated training and manual curation of important features, the final classifier(s) achieved worthwhile results on the data and shed light on how certain conditions can be significant risk factors in others.
+
+\section{Description of Data}
+This experiment relied on two primary sources of data: Aggregate and summarized data from the MVP experiments documented in the previous journal article \cite{doi:10.1126/science.adj1182}, and participant-level genomic data from the All of Us Research Program (AURP) Controlled Tier Dataset v8, available to authorized users on the Researcher Workbench \cite{allofus2019, allofusgenomics2024}.
+
+\subsection{MVP Data}
+\begin{figure}[!hbt]
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/mvp_manhattan.png}
+    \caption{A Manhattan plot of trait-gene associations from the MVP paper \cite{doi:10.1126/science.adj1182}}
+    \label{fig:mvp_manhattan}
+\end{figure}
+
+From the MVP paper's data, I started from their table of different traits, variants, and effect sizes ($\beta$). I filtered every identified trait related to cancer, diabetes, hypertension, and heart disease, and then filtered the results to unique "Lead Variant MVP ID" (Locus) identifiers, where the "Lead Variant" rsid was "NA" (Consistent with the genomic data in the AURP). This resulted in 157 unique loci for "Neoplasms" (Cancer), 340 unique loci for "Endocrine or Metabolic" (Diabetes), and 210 unique loci for "Circulatory System" (Hypertension and Heart Disease). These loci and their associated effect size ($\beta$) values were the foundation of the experiments and used to drive what to identify in the larger database. This table of unique loci and $\beta$ values is Table S1 in Supplementary Materials, with S2 being the larger filtered table from the MVP paper and S3 being the MVP paper's original Table S3.
+
+\subsection{AURP Data}
+\subsubsection{Cohort}
+For the participant-level data to test on, as the MVP is too protected to obtain access to within the scope of this project, I used the All of Us Research Program. With Controlled Tier access, I have access to patient-level short-read genome sequencing and thus can incorporate real genome data into my experiments as necessary. With the AURP, you create a "cohort" by filtering out the enter biobank to just the participants who fit into every filter "group" you select. From a nearly 500k biobank, my nine filter groups selected 3,340 participants. My filters were as follows:
+\begin{description}
+    \item[Group 1 ] Participants who serve or have served in the US Military.
+    \item[Group 2 ] Participants who have proper EHR Data (Not used, but necessary to keep total participants under 5,000).
+    \item[Group 3 ] Participants with available short-read genome sequencing data.
+    \item[Group 4 ] Participants who did not skip the survey on endocrine conditions (Necessary to get diabetes diagnosis, family history, or lack thereof)
+    \item[Group 5 ] Participants who did not skip the survey on cancer (Necessary to get cancer diagnosis, family history, or lack thereof)
+    \item[Group 6 ] Participants who did not skip the survey on heart and blood conditions (Necessary to get heart disease and hypertension diagnoses, family history, or lack thereof)
+    \item[Group 7 ] Participants' answers (Including no answer) to surveys on diabetes family history.
+    \item[Group 8 ] Participants' answers (Including no answer) to surveys on heart disease and hypertension family history.
+    \item[Group 9 ] Participants' answers (Including no answer) to surveys on cancer family history.
+\end{description}
+
+Each filter group was applied on top of the last in an "AND" fashion, and progressively shaved the data down as seen in Figure \ref{fig:cohort_filters}.
+
+\begin{figure}[!hbt]
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cohort_filters.png}
+    \caption{How a "Cohort" filters data in the AURP}
+    \label{fig:cohort_filters}
+\end{figure}
+
+\subsubsection{Dataset}
+From that cohort, a proper dataset is constructed by selected what is necessary from a cohort. For my purposes I included demographics, all surveys, and "Short-Read Whole Genome Sequencing Data", and made sure to include all available features therefrom. As participant-level data from the AURP is highly protected, I will not provide any direct representation of the data.
+
+Once the dataset is constructed, it becomes three separate components in AURP's provided Jupyter Environment. One Pandas Dataframe of demographic data, one for survey data, and one from extracted genome sequencing data using the Hail Framework provided in the Jupyter Environment. I filtered the genomic dataset into three separate dataframes based on close matches of the loci with those from my MVP data, providing a much more manageable set of data. Close matches rather than exact was necessitated by the mismatch of GRCh37 (MVP) and GRCh38 (AURP) identifiers, which couldn't be converted exactly without a complete project restart towards the very end. I also transformed the genotypic columns into allele dosage counts between 0, 1, and 2 alternate alleles per participant.
+
+This data was combined with both the demographic dataset and the survey dataset, with the latter converted through one-hot-encoding into a usable feature matrix. Missing values were substituted with 0 as a placeholder.
+
+\section{Method}
+The goal was to create Random Forest Classifiers to accurately and efficiently predict a risk level from "Low", "Medium", or "High" for these types of conditions. To that end proper feature selection and optimization is required, as well as the creation of a proper quantitative variable that can be classified as a risk level beyond a binary "diagnosis".
+
+\subsection{Features}
+In order to cast as wide a net as possible, every demographic category and every health-related survey response was included as a feature to use in training and classification. As not every feature was numeric, one-hot encoding was used when turning categorical variables into usable numeric ones. From Genomic Data, ranges of alleles close to the target ids were taken into consideration, though this may have had an adverse effect later on. These datasets were all recombined along with calculated PRS and risk scores into one, so that risk for two conditions could become factors in the other.
+
+The result is that for each classifier there were 5623 features used in training and classification. In order to have more comprehensive results I studied which features were most valuable in each classifier.
+
+\subsection{Target: Polygenic Risk Score}
+For the target variable that would allow classification into three separate classes, as well as identifying "risk" rather than attempting a binary diagnosis, I used a measure known as "Polygenic Risk Score" (PRS). PRS is a quantitative variable measuring the risk a participant is at for a certain condition based on their genetic variation \cite{Choi_Mak_O’Reilly_2020}. This is calculated from the allele dosage per locus dotted with the $\beta$ values taken from the MVP paper as in Equation 1.
+
+\begin{equation}
+    PRS = D \cdot \beta
+\end{equation}
+
+Separate PRS scores are calculated for each category of condition, as they are separate classifiers outright.
+
+\subsection{Random Forest Classification}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.65\linewidth]{oup-authoring-template/figures/forest_visual.png}
+    \caption{A visualization of a Random Forest \cite{Yeon_Wilbur}}
+    \label{fig:forest_visual}
+\end{figure}
+
+For classification, I used the Random Forest supervised model \cite{breiman2001random}, implementing a standardized version provided in the Sklearn library \cite{scikit-learn}, visualized in Figure \ref{fig:forest_visual}.
+
+\subsubsection{Model}
+The Random Forest Model is a supervised ML model that constructs a collection of decision trees during training and traverses them during prediction to arrive at a final classification. Training is iterative and divided into subsets of the training data and features to avoid over-fitting, making the model well-suited to complex medical data \cite{breiman2001random}. It was also chosen due to the availability of a user-friendly standardized implementation through the Scikit-Learn (Sklearn) library in Python, allowing tuning and experimentation without a steep learning curve \cite{scikit-learn}.
+
+\subsubsection{Implementation}
+As I wanted to predict on three separate condition categories, I created three entirely independent classifiers. This allowed me to use the other conditions as features when classifying each condition, as well as to tune every model independently and avoid compromising one prediction by the need to accommodate another. Each model was trained on an $X$ dataframe consisting of all features outside of the chosen condition's PRS column, which was the $y$ dataframe for each model. The data was split along an $80/20$ train-test line using Sklearn's standard Train-Test-Split algorithm \cite{scikit-learn}.
+
+Three hyper-parameters were manually tuned by myself, avoiding a complicated pipeline due to initial results already proving promising. These were:
+\begin{itemize}
+    \item Maximum Tree Depth
+    \item Minimum Samples Per Leaf Node
+    \item Number of Trees
+\end{itemize}
+
+I started from the implementation shown in Figure \ref{fig:random_forest_default} and manually tuned from there on each classifier.
+
+\begin{figure}
+    \centering
+    \begin{lstlisting}[language=Python]
+        RandomForestClassifier(
+            n_estimators=200,
+            max_depth=8,
+            min_samples_split=10,
+            min_samples_leaf=5,
+            max_features="sqrt",
+            random_state=42
+        )
+    \end{lstlisting}
+    \caption{Code snippet showing the default implementation of Random Forest I started from and tweaked}
+    \label{fig:random_forest_default}
+\end{figure}
+
+\subsubsection{Evaluation}
+Once again, standard Sklearn libraries were used for evaluation and visualization. For every model, I used a Classification Report and Confusion Matrix to visualize results. I also used standard libraries to visualize key decision trees in the Forests, as well as to visualize the most important features encountered during training \cite{scikit-learn}.
+
+Special attention was paid to the rate of false negatives (E.g. High risk cases being misidentified as Low or Medium), which is a metric that poses significant threat and importance.
+
+\section{Results}
+\subsection{Tuning}
+\begin{table}[t]
+    \centering
+    \begin{tabular}{c|c|c|c}
+         & Tree Depth & Samples Per Node & Trees \\
+        \midrule
+        Diabetes & 6 & 6 & 120\\
+        Cancer & 5 & 8 & 120\\
+        Heart & 8 & 5 & 200
+    \end{tabular}
+    \caption{Final Hyperparameter Values for each Classifier}
+    \label{tab:hyperparameter-table}
+\end{table}
+
+Tuning Hyperparameters was done manually, without the use of a pipeline or automated system. Initial results early on were good enough to where it wasn't a necessity within the scope of this project, especially with the delays I faced in getting the data and environment set up. This provided the best results across the different classifiers, shown in Table \ref{tab:hyperparameter-table}.
+
+\subsection{Diabetes Classification}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/dcr.png}
+    \caption{Diabetes Classification Report}
+    \label{fig:d-class}
+\end{figure}
+
+As not only the classifier I spent the most time, but also the one targeted at a more specific condition (Although still generalizing the types of Diabetes), this classifier was the most successful of the three, sporting over 75\% accuracy as seen in Figure \ref{fig:d-class}. It's also seen in the Confusion Matrix in Figure \ref{fig:d-mat} that no High Risk individuals were labeled as low risk, which is extremely important. Not to say the classifier didn't have some struggles, as low risk individuals were commonly classified as high risk and a significant number of high risk individuals were classified as low risk. Medium risk classification, despite having high accuracy, seems to be an issue here.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/dcm.png}
+    \caption{Diabetes Confusion Matrix}
+    \label{fig:d-mat}
+\end{figure}
+
+Another significant result is that there is a clear bias towards specific genetic features in importance shown in Figure \ref{fig:d-features}, likely the ones used to calculate PRS to begin with. With more time and resources these could be filtered out of the genomic data used in classification, but in the scope of this project it was unfeasible.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/df.png}
+    \caption{Diabetes Feature Importance}
+    \label{fig:d-features}
+\end{figure}
+
+Finally we can see in the decision tree model in Figure \ref{fig:d-tree} that there is a leftward bias on most decision points, which may be a leaning towards High Risk classification.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/ddt.png}
+    \caption{Diabetes Decision Tree}
+    \label{fig:d-tree}
+\end{figure}
+
+\subsection{Cancer Classification}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cncr.png}
+    \caption{Cancer Classification Report}
+    \label{fig:cn-class}
+\end{figure}
+
+The Cancer Classifier fell a bit short of the Diabetes classifier, likely to the wider generalization of the condition. We see slightly lesser accuracy and statistics across the board in Figure \ref{fig:cn-class}, as well as some high risk individuals being mislabeled as low risk in \ref{fig:cn-mat}. Medium risk performs a bit better and appears less over-fitted with this classifier however, and the performance was still mostly good.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cncm.png}
+    \caption{Cancer Confusion Matrix}
+    \label{fig:cn-mat}
+\end{figure}
+
+The same bias towards genetic features is on display in Figure \ref{fig:cn-features}, as is a similar but not-as-extreme leftward bias in Figure \ref{fig:cn-tree}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cnf.png}
+    \caption{Cancer Feature Importance}
+    \label{fig:cn-features}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cndt.png}
+    \caption{Cancer Decision Tree}
+    \label{fig:cn-tree}
+\end{figure}
+
+\subsection{Cardio Classification}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cdcr.png}
+    \caption{Cardio Classification Report}
+    \label{fig:cd-class}
+\end{figure}
+
+The Cardio Classifier was, as the last one implemented and the combination of two very different conditions (Hypertension and Heart Disease), the least successful while still having promising results. Even lesser accuracy and statistics compared to cancer in Figure \ref{fig:cd-class}, as well as more high risk individuals being mislabeled as low risk in \ref{fig:cd-mat}. Medium risk once again ppears less over-fitted.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cdcm.png}
+    \caption{Cardio Confusion Matrix}
+    \label{fig:cd-mat}
+\end{figure}
+
+Once again, the same bias towards genetic features is shown in Figure \ref{fig:cd-features}. However, the decision trees in Figure \ref{fig:cd-tree} do not exhibit the same leftward bias, instead seeming mostly evenly split. That could indicate the lower accuracy and more mixed results, but it could also suggest this classifier is less overfitted and more balanced.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cdf.png}
+    \caption{Cardio Feature Importance}
+    \label{fig:cd-features}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{oup-authoring-template/figures/cddt.png}
+    \caption{Cardio Decision Tree}
+    \label{fig:cd-tree}
+\end{figure}
+
+\section{Discussion}
+\subsection{Lessons Gathered}
+I learned a great deal about the complexities of working with genomic data, especially from two separate sources. This project ended up being more time consuming and nerve-racking than anticipated, mainly due to several full restarts being mandated by learning new things about the data. For example, at the start I was trying to use SNPs/rsids, only to find that in the proper genomic data in the AURP, all rsids were "NA", so I had to switch to loci which there were a lot more of. Even getting access to the right kind of data took several weeks due to how protected the AURP is. The final obstacle was the conversion errors between locus formats, resulting in having to approximate some elements by choosing ranges of loci rather than exact matches.
+
+Takeaways from the data mostly come down to the overfitting and over-generalization, elements I discuss in the next section. While the results were promising, I fear they're not very usable in a real world context due to the generalization and the over-reliance on genetic components that directly inform diagnosis. Of the classifiers, the Diabetes classifier is the one that has the most potential due to its focus on one specific type of condition.
+
+
+\subsection{Limitations and Other Avenues}
+The key limitation of this project was the generalization of multiple conditions into condition categories. This was done to avoid using a complex multi-classifier and allow for three simple classifiers instead, but it also means that risk levels for specific types of diabetes, cancer, and heart conditions can't be differentiated. It also means that the effect that some conditions might have on risk for another condition of the same category go un-identified. An expanded, more comprehensive classifier would use all conditions noted in the MVP paper that can be linked with the AURP data.
+
+Another limitation was the use of a different dataset altogether. Provided more time and resources, access to the MVP itself would've been ideal. If this project were to be revisited, getting proper MVP data is a must. Furthermore, this project only had time and scope enough to test and tune Random Forest. Other potential approaches such as Naive Bayes \cite{langley1992analysis}, k-Nearest Neighbors \cite{fix1951discriminatory}, and complex Neural Network models were unexplored. A larger-scale project would test different classifiers against each other to determine the most accurate model.
+
+The data also had to be repeatedly filtered to avoid memory-related crashes on the Jupyter System from the AURP, leading to less general and more potentially-overfitted data. Overfitting also clearly shows in how biased each classifier is towards its own genetic features, features that would be best not counted in classification but couldn't be filtered out properly with the existing data.
+
+The final piece of the puzzle that there wasn't enough time or resources to do for this project was compare directly against results for a general, non-veteran population, to explore what factors affect veterans more or less. In a future iteration, I would like to see that type of comparison.
+
+\section{Conclusion}
+While there were limits and delays to the project, the result was still mostly a success in classifying risk level for three separate categories of severe medical conditions in our veterans. Features were well-addressed, and the classifier proved itself despite over-fitting and generalization issues. A foundation is now laid for future work to take this framework and go deeper into specific conditions and showcase intra-dependencies within categories and more inter-dependencies between them.
+
+\section{Data availability}
+Participant-level data comes from the All of Us Research Program (AURP) Controlled Tier Dataset v8, available only to authorized users on the Researcher Workbench at www.workbench.researchallofus.org. This project is labeled as "Veterans' Risk Classifier (VRC) \cite{allofus2019, allofusgenomics2024}.
+
+All non-identifying data and code available at 
+
+https://github.com/rharding8/MVPClass.
+
+\section{AI Usage Disclaimer}
+ChatGPT was used in the process of writing some conversion and filtering code, debugging, and generating Bibtex citations \cite{chatgpt2026}.
+
+%UNCOMMENT THE BELOW TWO LINES IN CASE YOU NEED NUMBERED FORMAT.
+\bibliographystyle{oup-plain}
+\bibliography{reference}
+
+%UNCOMMENT THE BELOW TWO LINES IN CASE YOU NEED AUTHOR YEAR FORMAT.
+%\bibliographystyle{oup-abbrvnat}
+%\bibliography{reference}
+
+\end{document}
